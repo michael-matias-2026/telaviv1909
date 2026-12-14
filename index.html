@@ -1,11 +1,177 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="intro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Tel Aviv 1909</title>
-<style>html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#f4efe6;color:#2b2b2b;font:500 18px/1.4 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101829">
+  <meta name="referrer" content="no-referrer">
+  <title>Tel Aviv from the dunes · 1909–2024</title>
+  <meta name="description" content="A 75-second film and an interactive 3D model trace Tel Aviv’s growth from the 1909 shell lottery to the skyline of 2024.">
+  <link rel="canonical" href="https://telaviv1909.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://telaviv1909.com/">
+  <meta property="og:site_name" content="Tel Aviv 1909">
+  <meta property="og:title" content="Tel Aviv from the dunes · 1909–2024">
+  <meta property="og:description" content="Watch 115 years unfold in 75 seconds. Then explore the changing city in 3D, year by year.">
+  <meta property="og:image" content="https://telaviv1909.com/media/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tel Aviv skyline above the lights of the Ayalon at dusk in 2024.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tel Aviv from the dunes · 1909–2024">
+  <meta name="twitter:description" content="From a shell lottery to a modern skyline. Watch the film and explore Tel Aviv in 3D.">
+  <meta name="twitter:image" content="https://telaviv1909.com/media/share.jpg">
+  <meta name="twitter:image:alt" content="The illustrated skyline of Tel Aviv at dusk.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./main.css">
+  <script type="module" src="./app.js"></script>
 </head>
-<body><p>Tel Aviv, from the 1909 dunes to today. Coming soon.</p></body>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.3 4.5a1 1 0 0 1 1.5-.9l12 7.5a1.05 1.05 0 0 1 0 1.8l-12 7.5a1 1 0 0 1-1.5-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6.7-2.5 6.6 2.5L22 2.5V19l-6.7 2.5L8.7 19 2 21.5zM8.7 2.5V19m6.6-14v16.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5V6m0 12v4.5M1.5 12H6m12 0h4.5"/><circle cx="12" cy="12" r="1.25"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11A9 9 0 1 1 5 17"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1.5"/><path d="M8.6 6v12m6.8-12v12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 9.5c0 5-7.5 12-7.5 12s-7.5-7-7.5-12a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  </svg>
+  <header id="mast" class="mast">
+    <a class="brand" href="./index.html" aria-label="Tel Aviv 1909, film home"><img src="./mark.svg" width="38" height="36" alt=""><span>Tel Aviv <em>1909</em></span></a>
+    <nav aria-label="Main">
+      <a href="#film" class="nav-film" aria-current="page">Film</a>
+      <a href="#city" class="nav-city" data-city-link>3D city</a>
+      <a href="./sources.html" class="nav-sources">Sources <svg><use href="#i-up"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro page" id="intro" aria-labelledby="main-title">
+      <picture class="horizon">
+        <source media="(max-aspect-ratio: 2/3)" srcset="./media/frames/2024-portrait.webp">
+        <source type="image/webp" srcset="./media/frames/2024-wide.webp">
+        <img src="./media/poster.jpg" alt="The city lights along the Ayalon and Tel Aviv’s skyline beneath a rose-colored sky." fetchpriority="high">
+      </picture>
+      <div class="intro-copy">
+        <p class="span-years">1909<span aria-hidden="true"></span><i class="sr-only"> to </i>2024</p>
+        <h1 id="main-title">Tel Aviv <em>from the dunes</em></h1>
+        <p class="lead">Watch 115 years unfold in 75 seconds.</p>
+        <div class="hero-actions">
+          <button type="button" class="button primary" id="play-film"><svg><use href="#i-play"/></svg>Play film</button>
+          <a href="#city" class="button outline" id="explore" data-city-link><svg><use href="#i-cube"/></svg>Explore it yourself</a>
+        </div>
+        <p id="film-only" class="fallback-note" role="status" hidden></p>
+        <a class="skip-description button primary" href="./sources.html#description">Read the film description</a>
+      </div>
+      <div class="scenes">
+        <div class="section-rule"><h2>Jump to a scene</h2><i></i><span>01:15</span></div>
+        <div id="scene-links" class="scene-links" role="group" aria-label="Film chapters"></div>
+      </div>
+      <noscript>
+        <style>
+          .intro-copy .hero-actions,.scenes,#mast .nav-film,#mast .nav-city {display:none}
+          .intro {height:auto;min-height:100svh;display:block;padding:100px var(--edge) 60px}
+          .intro-copy {padding:0;margin:0 auto 24px;max-width:900px;width:100%}
+          .no-script {position:relative;display:block;margin:auto;width:min(900px,100%);z-index:3}
+        </style>
+        <video class="no-script" aria-label="Tel Aviv from the dunes, silent film" controls muted playsinline preload="none" poster="./media/poster.jpg" src="./media/film.mp4"></video>
+      </noscript>
+    </section>
+
+    <section class="player page" id="player" aria-label="Film player" hidden>
+      <h1 class="sr-only">Tel Aviv from the dunes</h1>
+      <p id="film-summary" hidden>A camera rises from a circle of people drawing plots on the dunes. Roofs and tree-lined streets appear. A crowd gathers at Beit Dizengoff in 1948. Towers rise beside the Ayalon. As the sun sets in 2024, windows light up across the city. A written description of each scene is on the Sources page.</p>
+      <div class="projection">
+        <video id="film" aria-label="Tel Aviv from the dunes, a silent 75-second film" aria-describedby="film-summary" muted playsinline preload="none" disablepictureinpicture></video>
+        <button type="button" id="screen-toggle" tabindex="-1" aria-hidden="true"></button>
+      </div>
+      <div class="player-top film-ui">
+        <a href="#film" class="back link-em" id="close-film"><svg><use href="#i-back"/></svg>Back</a>
+        <a href="#city" class="button glass" id="film-city" data-city-link><svg><use href="#i-cube"/></svg><span>Explore in 3D</span></a>
+      </div>
+      <div class="film-status" role="status" hidden></div>
+      <div class="playback film-ui">
+        <button type="button" id="toggle-film" class="icon" aria-label="Pause film"><svg><use href="#i-pause"/></svg></button>
+        <span id="elapsed" aria-hidden="true">0:00</span>
+        <input id="seek" aria-label="Seek through the film" type="range" min="0" max="75" step=".05" value="0">
+        <span id="duration" aria-hidden="true">1:15</span>
+        <button type="button" id="film-fit" class="icon" aria-label="Show entire frame"><svg><use href="#i-fit"/></svg></button>
+        <button type="button" id="full" class="icon" aria-label="Full screen"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <div id="end-card" hidden>
+        <p class="span-years">1909<span aria-hidden="true"></span><i class="sr-only"> to </i>2024</p>
+        <h2>Explore the city</h2>
+        <div class="hero-actions">
+          <a href="#city/2024" class="button primary" data-city-link><svg><use href="#i-cube"/></svg>Explore in 3D</a>
+          <button type="button" class="button outline" id="replay"><svg><use href="#i-replay"/></svg>Replay film</button>
+        </div>
+        <a class="quiet-link" href="./sources.html">Read the sources</a>
+      </div>
+    </section>
+
+    <section id="city" class="city page" aria-label="Explore the city in 3D" hidden>
+      <h1 class="sr-only">Explore Tel Aviv from 1909 to 2024</h1>
+      <div class="world" id="world">
+        <canvas id="canvas" tabindex="0" role="application" aria-label="3D city. Drag to orbit, pinch or scroll to zoom. Use arrow keys to rotate, plus or minus to zoom and Home to return to the guided view."></canvas>
+        <div class="pins" id="pins" role="group" aria-label="Landmark pins"></div>
+      </div>
+      <div class="city-loader" id="loader" role="status" hidden>
+        <img src="./mark.svg" width="52" height="48" alt=""><span id="load-text">Loading the coast…</span>
+        <progress value="0" max="1" aria-label="Loading the 3D city" id="load-bar"></progress>
+      </div>
+      <div class="activity" id="progress" role="status" hidden>Loading streets…</div>
+      <div class="view-tools" role="group" aria-label="Camera">
+        <button type="button" id="reset" class="icon" aria-label="Compare years from above" title="Compare years from above"><svg><use href="#i-map"/></svg></button>
+        <button type="button" id="zoom-in" class="icon" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+        <button type="button" id="zoom-out" class="icon" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      </div>
+      <div class="timeline" role="group" aria-label="Timeline">
+        <div class="year-row">
+          <div class="year-readout">
+            <output id="year" for="slider" aria-live="off">1909</output>
+            <div class="current-title"><small>Tel Aviv</small><span id="era">The shell lottery</span></div>
+          </div>
+          <div class="timeline-actions">
+            <span id="orbit-tip" class="hint">Drag to orbit · Scroll to zoom</span>
+            <button type="button" id="milestones" aria-expanded="false" aria-controls="landmark-list"><svg><use href="#i-list"/></svg>Landmarks</button>
+          </div>
+        </div>
+        <div class="year-controls">
+          <button type="button" id="play-time" class="primary" aria-label="Play timeline" title="Play timeline"><svg><use href="#i-play"/></svg></button>
+          <div class="track">
+            <div class="ticks" aria-hidden="true" id="ticks"></div>
+            <input id="slider" type="range" min="1909" max="2024" aria-label="Year" step="1" value="1909">
+            <div id="year-links" role="group" aria-label="Go to a milestone"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="paper place-card" id="card" hidden aria-labelledby="card-name" aria-live="polite">
+        <button type="button" aria-label="Close landmark" class="icon dismiss" id="card-dismiss"><svg><use href="#i-close"/></svg></button>
+        <img class="card-image" id="card-image" alt="" width="640" height="360">
+        <div class="card-copy">
+          <div id="card-year"></div>
+          <h2 id="card-name"></h2>
+          <p id="card-story"></p>
+          <a class="cite" id="card-source" rel="noopener noreferrer" target="_blank"><span></span><svg><use href="#i-up"/></svg></a>
+        </div>
+      </aside>
+      <aside class="paper landmark-list" id="landmark-list" hidden aria-labelledby="directory-title">
+        <button type="button" class="icon dismiss" aria-label="Close landmark list" id="list-dismiss"><svg><use href="#i-close"/></svg></button>
+        <h2 id="directory-title">Landmarks</h2><div id="directory"></div>
+      </aside>
+    </section>
+  </main>
+</body>
 </html>
